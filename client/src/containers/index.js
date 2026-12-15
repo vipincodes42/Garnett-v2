@@ -5,3 +5,5 @@ export { RusheeProfile } from './DelibsApp/RusheeProfile/RusheeProfile';
 export { DataApp } from './DataApp/DataApp';
 export { PledgeApp } from './PledgeApp/PledgeApp';
 export { UrlApp } from './UrlApp/UrlApp'
+export { DuesApp } from './DuesApp/DuesApp';
+export { EventsApp } from './EventsApp/EventsApp';

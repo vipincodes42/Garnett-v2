@@ -16,7 +16,9 @@ import {
   RusheeProfile,
   DataApp,
   PledgeApp,
-  UrlApp
+  UrlApp,
+  DuesApp,
+  EventsApp
 } from 'containers';
 import { PublicRoute, PrivateRoute } from 'components/Routes';
 import ScrollToTop from 'components/ScrollToTop';
@@ -56,6 +58,16 @@ const routes = [
     path:'/url-app',
     exact: true,
     component: UrlApp
+  },
+  {
+    path: '/dues-app',
+    exact: true,
+    component: DuesApp
+  },
+  {
+    path: '/events-app',
+    exact: true,
+    component: EventsApp
   }
 ];
 
@@ -190,6 +202,10 @@ export default class App extends Component<{}, State> {
         return <Redirect to="/data-app" />;
       case 'delibs-app':
         return <Redirect to="/delibs-app" />;
+      case 'dues-app':
+        return <Redirect to="/dues-app" />;
+      case 'events-app':
+        return <Redirect to="/events-app" />;
       default:
         return <Redirect to="/home" />;
     }

@@ -1,0 +1,112 @@
+.event-card-body {
+  cursor: pointer;
+}
+
+.event-location {
+  color: var(--accent-color);
+  cursor: pointer;
+}
+.event-location:hover {
+  text-decoration: underline;
+}
+
+.event-category {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background: #f1f1f1;
+  color: #555;
+}
+.event-category-chapter { background: #fde5e8; color: #c0001f; }
+.event-category-social { background: #fff4dc; color: #a86b00; }
+.event-category-professional { background: #e3eefc; color: #1d5fb8; }
+.event-category-service { background: #e3f4ef; color: #00967e; }
+.event-category-brotherhood { background: #efe6fb; color: #6b3fb3; }
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.event-rsvp {
+  display: flex;
+  gap: 8px;
+}
+.event-rsvp .garnett-chip {
+  margin: 0;
+}
+.event-rsvp .garnett-chip.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.event-checked-in {
+  color: var(--accent-color);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.event-detail-title {
+  font-size: 20px;
+}
+
+.event-manager-card {
+  text-align: center;
+}
+.event-code-label {
+  color: var(--text-light);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.event-code {
+  font-family: 'LeagueSpartan-Bold';
+  font-size: 44px;
+  letter-spacing: 8px;
+  color: var(--primary-color);
+  margin: 6px 0;
+}
+.event-manager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.event-people + .event-people {
+  margin-top: 14px;
+}
+.event-people-title {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.event-people-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.event-person {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: var(--hover-color);
+}
+
+.event-form-row {
+  display: flex;
+  gap: 16px;
+}
+@media (max-width: 500px) {
+  .event-form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

@@ -15,6 +15,8 @@ const dataRouter = require('./routes/data');
 const delibsRouter = require('./routes/delibs');
 const activePointsRouter = require('./routes/activePoints');
 const urlsRouter = require('./routes/urls');
+const duesRouter = require('./routes/dues');
+const eventsRouter = require('./routes/events');
 const port = process.env.PORT || 3030;
 global.XMLHttpRequest = require('xmlhttprequest').XMLHttpRequest;
 
@@ -75,6 +77,8 @@ app.use('/api/notification', notificationsRouter);
 app.use('/api/data', dataRouter);
 app.use('/api/url', urlsRouter);
 app.use('/api/points', activePointsRouter);
+app.use('/api/dues', duesRouter);
+app.use('/api/events', eventsRouter);
 
 // Not used
 app.use('/api/chalkboard', chalkboardsRouter);

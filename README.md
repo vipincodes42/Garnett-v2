@@ -20,6 +20,8 @@ Web application for members of the Epsilon Delta Chapter of Theta Tau. You can c
     - [Data App](#data-app)
     - [Delibs App](#delibs-app)
     - [Pledge App](#pledge-app)
+  - [Dues App](#dues-app)
+  - [Events App](#events-app)
   - [Libraries we use](#libraries-we-use)
   - [Adding a new icon](#adding-a-new-icon)
 - [Testing](#testing)
@@ -169,6 +171,27 @@ We have multiple scripts that are used to alter data in our Firebase database.
 #### Pledge App
 
 The folder is split into scripts that should be used before, during, or after pledging.
+
+### Dues App
+
+Treasurers create dues (an amount and due date for actives, PI/PM and/or alumni). Members see what they owe, pay by Venmo or Zelle, and report the payment in the app. Reported payments stay **pending** until a treasurer confirms them on the Review tab; only confirmed payments lower a balance. Treasurers can also record cash or check payments directly, waive dues for someone, and see who is paid, partly paid, unpaid or overdue.
+
+Data lives under `/dues`, `/payments` and `/settings/dues` (the chapter Venmo username and Zelle contact). Amounts are stored in cents.
+
+### Events App
+
+Anyone with event access creates events with a time, location, type and optional spot limit. Members RSVP (going, maybe, can't go); the spot limit is enforced on the server. Each event gets a 6-character check-in code that members enter from an hour before the event until two hours after it ends; managers can also take attendance by hand. Data lives under `/events`.
+
+### Roles and access for Dues and Events
+
+The dues and events APIs verify the user's Firebase ID token (sent as `Authorization: Bearer <token>`) instead of trusting a displayName from the client. Pledges get no access. Roles are set in the Firebase console, keyed by displayName:
+
+```
+/roles/treasurer/<displayName>: true   -> manage dues and payments (and events)
+/roles/events/<displayName>: true      -> manage events
+```
+
+Users with status `pipm` can always manage events. Make sure the Realtime Database rules don't let clients write `/roles`, `/dues`, `/payments`, `/events` or `/settings` directly; the server writes these with the admin SDK.
 
 ### Libraries we use
 

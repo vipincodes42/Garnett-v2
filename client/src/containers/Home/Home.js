@@ -6,6 +6,8 @@ import dataApp from './images/dataApp.png';
 import delibsApp from './images/delibsApp.png';
 import pledgeApp from './images/pledgeApp.png';
 import urlApp from './images/urlApp.png';
+import duesApp from './images/duesApp.png';
+import eventsApp from './images/eventsApp.png';
 import { GarnettApp } from './components/GarnettApp';
 
 import React, { PureComponent } from 'react';
@@ -52,6 +54,16 @@ export class Home extends PureComponent<Props> {
             title="Data App"
             src={dataApp}
             goTo={() => this.goTo('data-app')}
+          />
+          <GarnettApp
+            title="Events"
+            src={eventsApp}
+            goTo={() => this.goTo('events-app')}
+          />
+          <GarnettApp
+            title="Dues"
+            src={duesApp}
+            goTo={() => this.goTo('dues-app')}
           />
           <GarnettApp
             title="Url App"
